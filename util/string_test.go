@@ -3,6 +3,7 @@ package util_test
 import (
 	"testing"
 
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
 	"github.com/MarkusFreitag/advent-of-code/util"
@@ -99,4 +100,22 @@ func TestStringIndeces(t *testing.T) {
 	for input, expected := range testcases {
 		require.ElementsMatch(t, expected, util.StringIndeces(input, "#"))
 	}
+}
+
+func TestStringTrimN(t *testing.T) {
+	assert.Equal(t, "(1,2,3)-", util.StringTrimN("_(1,2,3)-", 1, 0))
+	assert.Equal(t, "1,2,3)-", util.StringTrimN("_(1,2,3)-", 2, 0))
+	assert.Equal(t, "_(1,2,3)", util.StringTrimN("_(1,2,3)-", 0, 1))
+	assert.Equal(t, "_(1,2,3", util.StringTrimN("_(1,2,3)-", 0, 2))
+	assert.Equal(t, "1,2,3", util.StringTrimN("_(1,2,3)-", 2, 2))
+
+	// N is equal length
+	assert.Empty(t, util.StringTrimN("abc", 3, 0))
+	assert.Empty(t, util.StringTrimN("abc", 0, 3))
+	assert.Empty(t, util.StringTrimN("abc", 1, 2))
+
+	// N is greater than length
+	assert.Empty(t, util.StringTrimN("abc", 4, 0))
+	assert.Empty(t, util.StringTrimN("abc", 0, 4))
+	assert.Empty(t, util.StringTrimN("abc", 2, 2))
 }

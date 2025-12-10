@@ -82,3 +82,10 @@ func StringIndeces(str, sub string) []int {
 	}
 	return indeces
 }
+
+func StringTrimN(str string, first, last int) string {
+	if first+last >= len(str) {
+		return ""
+	}
+	return str[first : len(str)-last]
+}
