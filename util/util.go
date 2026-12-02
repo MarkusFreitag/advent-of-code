@@ -163,20 +163,6 @@ func OnLineInt(aX, aY, bX, bY, cX, cY int) bool {
 	return dotproduct <= squaredlengthba
 }
 
-func Memoize(fn func(any) any) func(any) any {
-	cache := make(map[any]any)
-
-	return func(i any) any {
-		if val, found := cache[i]; found {
-			return val
-		}
-
-		result := fn(i)
-		cache[i] = result
-		return result
-	}
-}
-
 func Flatten(slice []any) []any {
 	flat := make([]any, 0)
 	for _, item := range slice {
@@ -205,4 +191,30 @@ func CollectT[E, R any](seq iter.Seq[E], transform func(item E) R) []R {
 		slice = append(slice, transform(value))
 	}
 	return slice
+}
+
+func Memoize[I any, O any](fn func(I) O) func(I) O {
+	cache := make(map[[1]any]O)
+	return func(i I) O {
+		key := [1]any{i}
+		if val, found := cache[key]; found {
+			return val
+		}
+		result := fn(i)
+		cache[key] = result
+		return result
+	}
+}
+
+func Memoize2[I1 any, I2 any, O any](fn func(I1, I2) O) func(I1, I2) O {
+	cache := make(map[[2]any]O)
+	return func(i1 I1, i2 I2) O {
+		key := [2]any{i1, i2}
+		if val, found := cache[key]; found {
+			return val
+		}
+		result := fn(i1, i2)
+		cache[key] = result
+		return result
+	}
 }
