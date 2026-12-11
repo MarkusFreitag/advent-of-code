@@ -20,6 +20,18 @@ func SliceToSet[S ~[]E, E comparable](slice S) Set[E] {
 	return set
 }
 
+func (s Set[E]) Add(items ...E) {
+	for _, item := range items {
+		s[item] = exists
+	}
+}
+
+func (s Set[E]) Remove(items ...E) {
+	for _, item := range items {
+		delete(s, item)
+	}
+}
+
 func SetToSlice[E comparable](set Set[E]) []E {
 	slice := make([]E, len(set))
 	var idx int
