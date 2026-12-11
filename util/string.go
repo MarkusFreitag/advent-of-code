@@ -89,3 +89,7 @@ func StringTrimN(str string, first, last int) string {
 	}
 	return str[first : len(str)-last]
 }
+
+func StringReplaceIndex(str string, idx int, s string) string {
+	return str[:idx] + s + str[idx+1:]
+}
