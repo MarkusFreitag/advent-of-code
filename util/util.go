@@ -12,6 +12,7 @@ import (
 	"strings"
 
 	"github.com/MarkusFreitag/advent-of-code/util/numbers"
+	"github.com/MarkusFreitag/advent-of-code/util/sliceutil"
 )
 
 const (
@@ -217,4 +218,24 @@ func Memoize2[I1 any, I2 any, O any](fn func(I1, I2) O) func(I1, I2) O {
 		cache[key] = result
 		return result
 	}
+}
+
+func AnyOf[T comparable](v T, others ...T) bool {
+	return sliceutil.Any(others, v)
+}
+
+func AnyOfFunc[T comparable](fn func(T) bool, others ...T) bool {
+	return sliceutil.AnyFunc(others, fn)
+}
+
+func AllOf[T comparable](v T, others ...T) bool {
+	return sliceutil.All(others, v)
+}
+
+func AllOfFunc[T comparable](fn func(T) bool, others ...T) bool {
+	return sliceutil.AllFunc(others, fn)
+}
+
+func NoneOf[T comparable](v T, others ...T) bool {
+	return !AnyOf(v, others...)
 }
