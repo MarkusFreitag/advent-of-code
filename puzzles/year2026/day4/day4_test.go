@@ -1,0 +1,43 @@
+package day4
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/require"
+)
+
+func TestPart1(t *testing.T) {
+	testcases := map[string]string{
+		"rgbrgbrgbr": "3",
+		"?rv":        "2",
+		"o??v???y":   "5",
+		"??bg?v??":   "4",
+		"??b?????":   "1",
+		"???":        "1",
+	}
+	for input, expected := range testcases {
+		solution, err := Part1(input)
+		require.Nil(t, err)
+		require.Equal(t, expected, solution, input)
+	}
+}
+
+func TestPart2(t *testing.T) {
+	input := `rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r`
+	solution, err := Part2(input)
+	require.Nil(t, err)
+	require.Equal(t, "16", solution)
+}
