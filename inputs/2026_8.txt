@@ -1,0 +1,3 @@
+Seed: vfdshmpk
+Password start: 1666
+Password length: 16
